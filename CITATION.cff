@@ -22,3 +22,5 @@ preferred-citation:
   year: 2026
   month: 12
   notes: "Manuscript dated December 18, 2026 (2026-12-18)."
+doi: "10.5281/zenodo.25377294"
+repository-code: "https://github.com/shiwei-math/real-self-affine-tiling-periodicity"
