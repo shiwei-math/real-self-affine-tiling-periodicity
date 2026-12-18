@@ -56,4 +56,4 @@ Run `tectonic main.tex` to build the PDF. The supplied PDF was built with Tecton
 
 [CITATION.cff](CITATION.cff) gives the manuscript as the preferred citation. The date refers to the manuscript. The [MIT license](LICENSE) covers the code and accompanying documentation, including the TeX source and PDF.
 
-Language models assisted with developing and checking arguments, editing the manuscript and preparing the verification code.
+Generative language models assisted in developing and checking the mathematical arguments, editing this manuscript and preparing the finite verification code. The author takes responsibility for the statements, proofs, references and code.

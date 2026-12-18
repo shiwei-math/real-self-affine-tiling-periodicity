@@ -320,12 +320,12 @@ def irr(dimension):
     points = addresses(matrix, digits, 3)
     row_counts = Counter(p[-2:] for p in block)
     assert len(row_counts) == 4 and set(row_counts.values()) == {3 ** (2*(dimension-2))}
-    # The shear translates each vertical row by a different amount.
+    # Each row has one shear residue modulo eight. Different rows can share it.
     phases = defaultdict(set)
     for p in points:
         phases[p[-2:]].add(p[-3] % 8)
     assert len(phases) == 8 and all(len(vals) == 1 for vals in phases.values())
-    assert len(set.union(*phases.values())) > 1
+    assert Counter(next(iter(v)) for v in phases.values()) == Counter({0: 2, 2: 2, 3: 2, 5: 2})
     # Fixed after blocking twice, never a three-step maximal mask path.
     for alpha in (Fr(1, 8), Fr(3, 8)):
         assert (9 * alpha - alpha) % 1 == 0 and (3 * alpha - alpha) % 1
