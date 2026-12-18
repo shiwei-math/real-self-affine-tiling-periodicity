@@ -44,22 +44,23 @@
 \begin{document}
 
 \begin{abstract}
-Every positive-volume self-affine tile with a real expanding matrix $A$
-and $|\det A|$ digits tiles Euclidean space at level one by a finite union
-of cosets of a full lattice. For integral data the centers can be chosen
-in the integer lattice. This proves Lagarias--Wang Conjectures 0.3 and 0.2
-(1996, manuscript numbering) and An--He Conjecture~1.3 (2026,
-arXiv:2610.16340, p.~3).
-On a finite strongly connected graph, give each edge of duration
-$k\ge1$ an indexed list of $|\det A|^k$ digits, with $k$ integral.
-Suppose a stationary Markov law with full support gives positive
-probability to paths whose attractors have positive volume.
-For each starting vertex one periodic complement then works for
-every minimum-volume path from that vertex. The proof first
-treats integral lists by a recurrence for a stationary spectral measure,
-then finds an invariant lattice in a nonzero subspace for real lists.
-A four-dimensional tile with an expansion similar to no rational matrix
-disproves Lagarias--Wang Conjecture 0.1.
+Every positive-volume self-affine tile in $\R^d$ with a real expanding
+matrix $A$ and $|\det A|$ digits tiles Euclidean space at level one by
+a finite union of cosets of a full lattice; for integral data the
+tiling centers can be chosen in $\Z^d$. This settles the periodic-tiling
+question of Lagarias and Wang (1996) for real and integral self-affine
+tiles in all dimensions, and yields quasiperiodic tilings with finite
+local complexity. More generally, on a finite strongly connected graph
+whose edges of integral duration $k\ge 1$ carry indexed lists of
+$|\det A|^k$ digits, suppose a full-support stationary Markov law
+assigns positive probability to paths with positive-volume attractors;
+then for each starting vertex, one periodic complement tiles every
+minimum-volume path from that vertex. The proof first treats integral
+lists via a recurrence for a stationary spectral measure, and then
+extracts an invariant lattice in a nonzero subspace for real lists.
+In dimension four, an explicit tile whose expansion matrix is similar
+to no rational matrix shows that full lattice periodicity does not
+imply similarity to an integral matrix.
 \end{abstract}
 \maketitle
 
@@ -72,13 +73,14 @@ for $A$ if its length is $|\det A|$. The attractor
  K(A,D)=\left\{\sum_{j\ge1} A^{-j}d_j : d_j\in D\right\}
 \]
 is the unique nonempty compact solution of $AK=K+D$.
-For critical data we call it a \emph{self-affine tile} when its
-Lebesgue measure $|K|$ is positive. This is equivalent to nonempty
-interior by the Interior Theorem of Lagarias and Wang
-\cite[Theorem~1.1 in the manuscript]{LWreal}, after translating a digit
-to zero. Positive volume forces the pieces in the equation to be
-disjoint in measure, so there are no repeated digits.
-The data are \emph{integral} if $A\in M_d(\Z)$ and $D\subset\Z^d$.
+For critical data (which requires $|\det A|\in\N$) we call $K(A,D)$ a
+\emph{self-affine tile} when its Lebesgue measure $|K|$ is positive.
+By the Interior Theorem of Lagarias and Wang \cite{LWreal}, after
+translating a digit to zero this is equivalent to nonempty interior,
+and $K=\overline{\operatorname{int}K}$. Positive volume forces the
+pieces in the equation to be disjoint in measure, so there are no
+repeated digits. The data are \emph{integral} if $A\in M_d(\Z)$ and
+$D\subset\Z^d$.
 
 A locally finite set $T$ is a \emph{level-one tiling complement} of $K$
 if
@@ -86,16 +88,18 @@ if
  \sum_{t\in T}\one_K(x-t)=1 \qquad\text{for almost every }x\in\R^d.
 \end{equation}
 It is \emph{fully periodic} if its periods contain a full lattice.
-For compact $K$ the union of its translates is locally finite and closed.
-Any gap would contain an open ball, and intersecting interiors would
-give an overlap of positive measure. Thus \eqref{tiling} also gives a
-geometric tiling. We write $\pi_p:H\to H/pH$ for reduction on a full
-lattice $H$, where $p$ is a positive integer.
+For compact $K$ with $K=\overline{\operatorname{int}K}$, the union of
+its translates is locally finite and closed. Any gap would contain an
+open ball, and intersecting interiors would give an overlap of positive
+measure. Thus \eqref{tiling} also gives a geometric tiling. We write
+$\pi_p:H\to H/pH$ for reduction on a full lattice $H$, where $p$ is a
+positive integer.
 
 \begin{theorem}[Real and integral tiles]\label{real}
-Let $d\ge1$, let $A$ be expanding, and let $D\subset\R^d$ have
-$\#D=|\det A|$. If $|K(A,D)|>0$, there are a full lattice
-$H\subset\R^d$, an integer $p\ge1$ and a set $S\subset H/pH$ such that
+Let $d\ge1$, let $A\in\GL_d(\R)$ be expanding with $|\det A|\in\N$,
+and let $D\subset\R^d$ have $\#D=|\det A|$. If $|K(A,D)|>0$, there are
+a full lattice $H\subset\R^d$, an integer $p\ge1$ and a set
+$S\subset H/pH$ such that
 \[
                   T=\pi_p^{-1}(S)\subset H
 \]
@@ -110,8 +114,8 @@ path selected before the digits are chosen.
 \begin{theorem}[Switched lists and Markov paths]\label{paths}
 Let $A\in\GL_d(\R)$ be expanding. On a finite strongly connected
 directed graph give each edge $e:i\to j$ a duration $k_e\in\N$,
-$k_e\ge1$, and an indexed list $D_e$ in $\R^d$ of length
-$\#D_e=|\det A|^{k_e}$. At each visit to $i$ choose the next edge
+$k_e\ge1$, such that $|\det A|^{k_e}\in\N$, and an indexed list $D_e$
+in $\R^d$ of length $\#D_e=|\det A|^{k_e}$. At each visit to $i$ choose the next edge
 with probabilities $p(e\mid i)>0$ summing to one, independently of
 the previous path given $i$. Start the chain in its stationary
 distribution. For an infinite path $\omega=(e_1,e_2,\ldots)$ put
@@ -134,51 +138,55 @@ paths. Consequently a complement obtained with one full-support law
 works for every such law. A single loop of duration one gives
 Theorem~\ref{real} from Theorem~\ref{paths}.
 
-\subsection{The conjectures}
-We use the numbering in the \emph{Open Problems} on pp.~38--39 of the
-manuscript of Lagarias and Wang \cite{LWreal} associated with their
-1996 paper in \emph{Advances in Mathematics}. Their Tiling Theorem gives existence of
-translational tilings, and Conjecture~0.3 asks for periodic ones.
-The single-loop case of Theorem~\ref{paths} settles Conjecture~0.3.
-It also settles Conjecture~0.2 on quasiperiodic tilings. Indeed the
-centers lie in $H$, so any bounded patch uses only finitely many
-possible relative displacements. Every such patch recurs under all
-translations by $pH$, a relatively dense set. This gives both finite
-local complexity and the local isomorphism property.
+\subsection{Background and related results}
+Lagarias and Wang \cite{LWreal} proved that every real self-affine tile
+admits a translational tiling of $\R^d$, and asked whether every such
+tile admits a fully periodic tiling (and in particular a quasiperiodic
+tiling). Theorem~\ref{real} settles the periodic-tiling question in all
+dimensions. Since the resulting centers lie in a full lattice $H$ and
+are invariant under the finite-index sublattice $pH$, any bounded patch
+has finitely many relative displacements and recurs under all
+translations by $pH$, giving finite local complexity and the local
+isomorphism property. In dimension one, periodicity of every bounded
+translational tile was already established by Lagarias and Wang
+\cite{LWline} and Kolountzakis and Lagarias \cite{KL}.
 
-The integral clause answers the question of Lagarias and Wang
-\cite{LWone} identified as their Conjecture~1.1 by An and He
-\cite[p.~3, Conjecture~1.3]{AH}. In particular it proves the
-integer-center assertion of An--He Conjecture~1.3 (2026) in all
-dimensions. For standard digits, which represent the cosets of
-$\Z^d/A\Z^d$ exactly once, Lagarias and Wang
-\cite[Theorem~1.1]{LWtwo} obtained a lattice tiling.
-Here $T$ may be a union of several cosets. On the line, Li and Rao
-\cite[Corollary~1.8]{LR} characterize normalized integral tile digits
-by a skew-product form after iteration. Their separate spectrality
-result in Theorem~1.3 assumes the Coven--Meyerowitz conjecture,
-and Corollary~1.9 treats radices with at most two distinct prime
-divisors. An and He \cite[Theorems~1.7--1.9]{AH} give the integral
+For integral self-affine tiles, Lagarias and Wang
+\cite[Conjecture~1.1]{LWone} (restated verbatim as Conjecture~1.3 in An
+and He \cite{AH}) conjectured that \emph{``every integral self-affine
+tile must admit a fully periodic tiling set contained in $\Z^d$''}.
+The integral clause of Theorem~\ref{real} proves this conjecture in
+every dimension. For standard digit sets, which represent the cosets of
+$\Z^d/A\Z^d$ exactly once, Lagarias and Wang \cite[Theorem~1.1]{LWtwo}
+obtained a lattice tiling; in general $T$ may be a union of several
+cosets. On the line, Li and Rao \cite[Corollary~1.8]{LR} characterize
+normalized integral tile digits by a skew-product form after iteration,
+with spectrality consequences in their Theorem~1.3 and Corollary~1.9.
+An and He \cite[Theorems~1.7--1.9]{AH} establish the integral
 skew-product characterization in all dimensions, a fully periodic
-self-replicating tiling of multiplicity dividing the volume, possibly
-one, and a level-one periodic tiling in dimension two.
+self-replicating tiling of multiplicity dividing the volume, and a
+level-one periodic tiling in dimension two.
 
-The unrestricted assertion in An--He Conjecture~1.2
-\cite[p.~3]{AH} concerns all bounded measurable translational tiles.
-For a single finite tile of $\Z^2$, Bhattacharya \cite{Bh} proved
-existence of a periodic tiling. In sufficiently high dimensions
-Greenfeld and Tao \cite[Corollaries~1.6--1.7]{GT} disproved the
-unrestricted periodic tiling conjecture in both the discrete and
-Euclidean settings.
+By contrast, the unrestricted periodic tiling conjecture for general
+bounded measurable tiles (recalled as Conjecture~1.2 in \cite{AH}) fails
+in higher dimensions. For a single finite tile of $\Z^2$, Bhattacharya
+\cite{Bh} proved periodicity, whereas Greenfeld and Tao
+\cite[Corollaries~1.6--1.7]{GT} constructed counterexamples in
+sufficiently high dimensions in both $\Z^d$ and $\R^d$, and a recent
+preprint \cite{OAI3D} constructs a counterexample in $\Z^3$ and $\R^3$.
+Theorem~\ref{real} shows that self-affinity precludes such aperiodic
+behavior in every dimension.
 
-The distinction between the expansion and the periods is essential.
-In Example~\ref{quad} the tile is a fundamental domain for $\Z^4$,
-yet $A$ is similar to no rational matrix. This disproves
-Lagarias--Wang Conjecture~0.1, which asks for similarity to an integer
-matrix. In particular an inclusion $AH\subset H$ for a full lattice
-can be impossible. Our construction imposes no self-replication
-identity on $T$. It leaves open Lagarias--Wang Conjecture~0.4, which asks
-whether every self-replicating tiling has a nonzero period.
+The distinction between the expansion matrix and the tiling periods is
+essential. Example~\ref{quad} constructs a four-dimensional self-affine
+tile using a skew product with non-Galois-symmetric Jordan structure: it
+is a fundamental domain for $\Z^4$, yet $A$ is similar to no rational
+matrix, answering in the negative the question of whether every real
+self-affine tile's expansion must be similar to an integer matrix (posed
+in the preprint version of \cite{LWreal}). In particular, an inclusion
+$AH\subset H$ for a full lattice can be impossible. Our construction
+imposes no self-replication identity on $T$, leaving open whether every
+self-replicating tiling admits a nonzero period.
 
 \subsection{Plan of the proof}
 Section~\ref{prelim} relates volume to separation of finite addresses
@@ -383,8 +391,8 @@ $\psi:\prod_jY_{\omega_j}\to\overline K_\omega$ sends this product
 law to normalized quotient volume. Remove from the target the null
 Borel union $N$ of intersections of distinct cylinders at each depth.
 On $\psi^{-1}(\overline K_\omega\setminus N)$ the map is injective.
-By Lusin--Suslin, the image of $B_\omega\setminus\psi^{-1}(N)$ is
-Borel. Its full inverse image is exactly that restricted bad set,
+By the Lusin--Suslin theorem \cite[Theorem~15.1]{Ke}, the image of
+$B_\omega\setminus\psi^{-1}(N)$ is Borel. Its full inverse image is exactly that restricted bad set,
 by uniqueness, so the image has zero volume. Adjoining $N$ gives a
 Borel null exceptional set of quotient points.
 
@@ -472,8 +480,7 @@ maps are injective by the original hypothesis. Give these letters
 any positive probabilities. A common periodic integral complement
 for almost every resulting history satisfies \eqref{patterns} for
 each chosen $C$, since the corresponding initial block has positive
-probability. This proves the claim without any assumption about
-the probability of infinite repetitions.
+probability.
 \end{proof}
 
 \section{The common integral complement at equal times}\label{integral}
@@ -616,8 +623,9 @@ The polynomial is nonzero, so $X$ is proper. In fact
 $M_{-C}(0)=m>0$, and taking $v$ through a lattice basis shows that a
 punctured neighborhood of zero misses $X$.
 
-We spell out the annihilator argument, following the ideas of
-Kari and Szabados \cite[Lemmas~6--8]{KS}. On each finite support,
+We spell out the annihilator argument, combining Tijdeman's prime-dilation
+method \cite{Tij} with the algebraic framework of Kari and Szabados
+\cite[Lemmas~6--8]{KS} (see also \cite{GT}). On each finite support,
 \eqref{law} identifies the space of relations on $S$ with the kernel
 of the matrix whose rows are the binary patterns there having positive
 $\mu$-probability. The kernel has a rational basis, which can be
@@ -1024,10 +1032,8 @@ one almost everywhere, hence so is $g$. For any prime $p>b$,
 The first identity follows by applying $T$ to constants, then using
 Fermat's theorem. The second follows by expanding the commuting
 shifts modulo $p$. All identities hold off a null set since only
-finitely many translates are involved. The dilated sum is an integer
-between $0$ and $b<p$, so it equals one. This argument uses the
-right side one, whereas the annihilator calculation in
-Section~\ref{cosets} had right side zero.
+finitely many translates are involved. The dilated sum is an integer between $0$ and $b<p$, so it equals one
+(compare Tijdeman \cite{Tij}).
 
 Set $L=\prod_{p\le b,\ p\ {\rm prime}}p$. Every integer $1+Lu$ with
 $u\ge0$ integral has only prime factors exceeding $b$. The argument
@@ -1051,8 +1057,7 @@ $\|\xi\|R_0\|M^{-r}\|<1/4$. For any tail of positive volume the transform
 of its contracted indicator at $\xi$ is then nonzero, since the phases
 have positive real part. The prescribed prefix of length $r$ has
 positive probability. We can choose a future with that prefix for which
-\eqref{averaged} holds and the tail has positive volume. No assertion
-about typicality of the prescribed infinite path is needed.
+\eqref{averaged} holds and the tail has positive volume.
 
 Transform \eqref{averaged}. The compactly supported factors have a
 continuous product of transforms, and this product times $\lambda$
@@ -1084,7 +1089,6 @@ $\delta=f-c\ne0$,
 \begin{equation}\label{offset}
                   L\xi\cdot M^{-j}\delta\in\Z\setminus\{0\}.
 \end{equation}
-The exclusion of offset zero will give a summable estimate.
 
 \subsection{Passing to the dual of a countable group}
 Give the countable rational vector space
@@ -1201,7 +1205,6 @@ are basis boxes of $M^n\Lambda_0$, so \eqref{annih} gives
 \begin{equation}\label{lowhigh}
              a_{M^n\Lambda_0}(x)\ge c\,\nu_n\{x\}.
 \end{equation}
-No invariance of $V$ has been assumed.
 
 Write $A_n=[M^n\Lambda_0]$ for $n\ge0$. For a \emph{fixed} basis box
 $Q$ of $\Lambda_0$ let
@@ -1453,8 +1456,7 @@ difference. Hence the probability of a witness beyond $m+h$ on
 Indeed $n_{r,\delta}M^{-r}\delta$ is a nonzero lattice vector. If
 $\ell_0$ is the shortest nonzero length in $\Lambda$, then
 $n_{r,\delta}\ge\ell_0/\|M^{-r}\delta\|$, and the bound follows by
-summability of $\|M^{-r}\|$. Only positions and differences enter
-the union bound.
+summability of $\|M^{-r}\|$.
 
 Let $A_h'$ be the event for $\eta$ that \emph{every} eventually
 constant path $\omega$ has a witness by $h$ using differences in
@@ -1615,10 +1617,8 @@ including the shear, to the two sums.
 
 The quotient body is the projection of the full compact body.
 It has positive volume by Fubini, since the full body has positive
-volume and its sections are uniformly bounded. Now the quotient
-is critical, so Lemma~\ref{minimum} gives uniform separation in the
-quotient. This argument avoids any assumption that projection
-preserves distances between addresses. Nonresonance is inherited
+volume and its sections are uniformly bounded. Now the quotient is critical, so Lemma~\ref{minimum} gives uniform
+separation in the quotient. Nonresonance is inherited
 because the quotient eigenvalues are among those of $B$.
 Inducting in the quotient gives integrality of the characteristic
 polynomial of $F$. The base in dimension zero has polynomial $1$.
@@ -2049,26 +2049,28 @@ displayed compact bodies are the attractors.
 \end{proof}
 
 \section*{Code availability}
-The accompanying \texttt{verify\_certificates.py} checks finite address
-counts, residue tilings and their lifts, row histograms, twisted products,
-prime dilations, the merging example, and the quadratic projector and signed expansions
-in Example~\ref{quad}. It also checks the two durations in
-Section~\ref{two}, the return and subdivision identities and spacing
-obstructions in Example~\ref{graphs}, and a three-cell instance of
-Proposition~\ref{embed}. Supplementary finite-group tests use the
-factorizations of Zhang \cite[Section~3]{Zhang} and check character
-sums, a residue lift and a convolution identity. All computations use
-exact arithmetic. The volume and ergodic arguments, measurability
+The accompanying script \texttt{verify\_certificates.py} checks the
+exact finite certificates corresponding directly to the examples and
+auxiliary identities in this paper: the quadratic projector and signed
+digit expansions in Example~\ref{quad} (\texttt{PROJECTOR4},
+\texttt{LATTICE4}), the two-duration complement in Section~\ref{two}
+(\texttt{CLOCK2}), the return-word gcd, spacing obstructions and
+non-criticality obstruction in Example~\ref{graphs} (\texttt{RETURN},
+\texttt{GRAPH}, \texttt{EXCEPTION}, \texttt{CRITICAL}), the 48-vertex
+embedding in Proposition~\ref{embed} (\texttt{EMBED}), the merging
+components example in Remark~\ref{merge} (\texttt{MERGE}), and
+Tijdeman prime-dilation identities (\texttt{MODP}). All computations
+use exact arithmetic. The volume and ergodic arguments, measurability
 of exceptional sections, limiting measures, Fourier and Haar arguments,
 lattice descent and induction are proved in the text.
 
-\section*{Use of generative AI}
+\section*{AI Declaration}
 Generative language models assisted in developing and checking the
 mathematical arguments, editing this manuscript and preparing the
-finite verification code. The author takes responsibility for the
-statements, proofs, references and code.
+finite verification code. The author takes full responsibility for
+the statements, proofs, references and code.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{14}
 
 \bibitem{AH}
 Li-Xiang An and Ting-Ting He,
@@ -2095,13 +2097,26 @@ Jarkko Kari and Michal Szabados,
 \textbf{271} (2020), 104481}.
 \href{https://arxiv.org/abs/1605.05929v1}{arXiv:1605.05929v1}.
 
+\bibitem{Ke}
+Alexander S. Kechris,
+\emph{Classical Descriptive Set Theory},
+Graduate Texts in Mathematics \textbf{156}, Springer-Verlag, New York, 1995.
+
+\bibitem{KL}
+Mihail N. Kolountzakis and Jeffrey C. Lagarias,
+\emph{Structure of tilings of the line by a function},
+Duke Math. J. \textbf{82} (1996), 653--678.
+
 \bibitem{LWreal}
 Jeffrey C. Lagarias and Yang Wang,
 \emph{Self-affine tiles in $\R^n$},
 \href{https://doi.org/10.1006/aima.1996.0045}{Adv. Math.
 \textbf{121} (1996), 21--49}.
-\href{https://www.academia.edu/13627906/Self_Affine_Tiles_in_n}{Manuscript
-version}, Open Problems, pp.~38--39.
+
+\bibitem{LWline}
+Jeffrey C. Lagarias and Yang Wang,
+\emph{Tiling the line with translates of one tile},
+Invent. Math. \textbf{124} (1996), 341--365.
 
 \bibitem{LWone}
 Jeffrey C. Lagarias and Yang Wang,
@@ -2121,10 +2136,16 @@ Qian Li and Hui Rao,
 \emph{Characterization of self-affine tile digit sets on $\R^n$},
 \href{https://arxiv.org/abs/2401.10574v1}{arXiv:2401.10574v1} (2024).
 
-\bibitem{Zhang}
-Tao Zhang,
-\emph{Both directions of Fuglede's conjecture fail in dimension two},
-\href{https://arxiv.org/abs/2607.15632v1}{arXiv:2607.15632v1} (2026).
+\bibitem{OAI3D}
+OpenAI,
+\emph{A translational tile with no fully periodic tiling in dimension three},
+preprint, September~23, 2026.
+
+\bibitem{Tij}
+Robert Tijdeman,
+\emph{Decomposition of the integers as a direct sum of two subsets},
+in \emph{Number Theory (Paris, 1992--1993)}, London Math. Soc. Lecture Note
+Ser. \textbf{215}, Cambridge Univ. Press, 1995, pp.~261--276.
 
 \end{thebibliography}
 \end{document}
