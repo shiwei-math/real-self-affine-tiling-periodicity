@@ -1,12 +1,24 @@
 cff-version: 1.2.0
-message: "If you cite this preprint or verification code, please use the metadata below."
-title: "Level-one periodicity of real self-affine tiles in all dimensions and non-spectral critical self-similar tiles"
+message: "Please cite the manuscript using the preferred citation below."
+type: software
+title: "Level-one periodicity of real self-affine tiles in all dimensions"
+version: "2.0.0"
 authors:
   - family-names: Chen
     given-names: Shiwei
-    orcid: "https://orcid.org/0009-0001-2523-700X"
-    affiliation: "Nanjing Tech University"
+    affiliation: "Nanjing Tech University, Nanjing 211816, China"
     email: "zabc@njtech.edu.cn"
-version: "1.0.0"
-date-released: "2026-12-18"
+    orcid: "https://orcid.org/0009-0001-2523-700X"
 license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Level-one periodicity of real self-affine tiles in all dimensions"
+  authors:
+    - family-names: Chen
+      given-names: Shiwei
+      affiliation: "Nanjing Tech University, Nanjing 211816, China"
+      email: "zabc@njtech.edu.cn"
+      orcid: "https://orcid.org/0009-0001-2523-700X"
+  year: 2026
+  month: 12
+  notes: "Manuscript dated December 18, 2026 (2026-12-18)."
